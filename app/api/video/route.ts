@@ -43,8 +43,17 @@ export async function POST(request: NextRequest) {
 
     const videoData = {
   ...body,
-  thumbnailUrl: body.thumbnailUrl || "",
+
+  uploaderName: session.user?.name || "Anonymous",
+
+  uploaderEmail: session.user?.email || "",
+
+  uploaderImage: session.user?.image || "",
+
+  views: 0,
+
   controls: body.controls ?? true,
+
   transformation: {
     height: 1920,
     width: 1080,
