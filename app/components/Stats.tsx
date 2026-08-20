@@ -1,29 +1,45 @@
 const stats = [
   {
-    number: "100+",
-    label: "Videos Uploaded",
+    number: "1080p+",
+    label: "Video delivery",
+    description: "Optimized through ImageKit",
   },
   {
-    number: "24/7",
-    label: "Cloud Availability",
+    number: "24 / 7",
+    label: "Cloud access",
+    description: "Your library stays available",
   },
   {
-    number: "100%",
-    label: "Secure Authentication",
+    number: "1",
+    label: "Unified library",
+    description: "Upload, browse and watch",
   },
 ];
 
 export default function Stats() {
   return (
-    <section className="bg-white/5 py-20">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 text-center md:grid-cols-3">
-        {stats.map((stat) => (
-          <div key={stat.label}>
-            <h3 className="text-5xl font-bold text-violet-400">
+    <section className="border-y border-white/10 bg-zinc-900/40">
+      <div className="mx-auto grid max-w-7xl md:grid-cols-3">
+        {stats.map((stat, index) => (
+          <div
+            key={stat.label}
+            className={`px-8 py-12 ${
+              index !== stats.length - 1
+                ? "border-b border-white/10 md:border-b-0 md:border-r"
+                : ""
+            }`}
+          >
+            <p className="text-4xl font-semibold tracking-tight text-white">
               {stat.number}
-            </h3>
+            </p>
 
-            <p className="mt-3 text-gray-400">{stat.label}</p>
+            <p className="mt-4 font-medium text-zinc-300">
+              {stat.label}
+            </p>
+
+            <p className="mt-1 text-sm text-zinc-600">
+              {stat.description}
+            </p>
           </div>
         ))}
       </div>
